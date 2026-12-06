@@ -6,21 +6,30 @@
 C_SRCS += \
 ../source/adxl345.c \
 ../source/main.c \
-../source/semihost_hardfault.c 
+../source/semihost_hardfault.c \
+../source/stalta.c 
 
 S_SRCS += \
-../source/leds.s 
+../source/buzzer.s \
+../source/leds.s \
+../source/meter.s \
+../source/stalta_asm.s 
 
 C_DEPS += \
 ./source/adxl345.d \
 ./source/main.d \
-./source/semihost_hardfault.d 
+./source/semihost_hardfault.d \
+./source/stalta.d 
 
 OBJS += \
 ./source/adxl345.o \
+./source/buzzer.o \
 ./source/leds.o \
 ./source/main.o \
-./source/semihost_hardfault.o 
+./source/meter.o \
+./source/semihost_hardfault.o \
+./source/stalta.o \
+./source/stalta_asm.o 
 
 
 # Each subdirectory must supply rules for building sources it contributes
@@ -42,7 +51,7 @@ source/%.o: ../source/%.s source/subdir.mk
 clean: clean-source
 
 clean-source:
-	-$(RM) ./source/adxl345.d ./source/adxl345.o ./source/leds.o ./source/main.d ./source/main.o ./source/semihost_hardfault.d ./source/semihost_hardfault.o
+	-$(RM) ./source/adxl345.d ./source/adxl345.o ./source/buzzer.o ./source/leds.o ./source/main.d ./source/main.o ./source/meter.o ./source/semihost_hardfault.d ./source/semihost_hardfault.o ./source/stalta.d ./source/stalta.o ./source/stalta_asm.o
 
 .PHONY: clean-source
 

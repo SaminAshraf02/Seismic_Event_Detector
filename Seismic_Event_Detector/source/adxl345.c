@@ -18,7 +18,7 @@
 #define REG_DATAX0        0x32U
 
 #define DEVID_VALUE       0xE5U
-#define BW_RATE_100HZ     0x0AU      /* output data rate 100 Hz, normal power */
+#define BW_RATE_200HZ     0x0BU      /* output data rate 100 Hz, normal power */
 #define DATA_FMT_FULLRES_4G 0x09U    /* FULL_RES (bit 3) + range +/-4 g (bits 1:0 = 01) */
 #define POWER_MEASURE     0x08U      /* Measure bit */
 #define INT_DATA_READY    0x80U
@@ -71,7 +71,7 @@ bool adxl_init(void)
         return false;
     }
     if (!reg_write(REG_DATA_FORMAT, DATA_FMT_FULLRES_4G)) return false;
-    if (!reg_write(REG_BW_RATE, BW_RATE_100HZ))           return false;
+    if (!reg_write(REG_BW_RATE, BW_RATE_200HZ))           return false;
     if (!reg_write(REG_POWER_CTL, POWER_MEASURE))         return false;
     return true;
 }
