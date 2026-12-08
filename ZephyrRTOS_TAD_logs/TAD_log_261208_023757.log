@@ -1,0 +1,12 @@
+"Task Aware Debugger for GDB" version 25.6.0 (202506250844)
+Copyright 2016-2025 NXP
+==================================
+02:36:29.681 INFO: [ZephyrRTOS] .config file could not be read [/Users/saminashraf/Documents/MCUXpressoIDE_25.6.136/workspace_project/Seismic_Event_Detector/Debug/.config (No such file or directory)]
+02:36:29.681 INFO: [TadModel] DSF session ID 5 has started.
+02:36:31.990 INFO: [TadState] TAD state changed: DEBUG_STARTED -> DEBUG_INIT_0 (RESUMED, USER_REQUEST)
+02:36:32.378 INFO: [TadState] TAD state changed: DEBUG_INIT_0 -> DEBUG_INIT_1 (SUSPENDED, SIGNAL)
+02:36:33.163 INFO: [TadState] TAD state changed: DEBUG_INIT_1 -> DEBUG_SUSPENDED (RESUMED, USER_REQUEST)
+02:36:33.337 INFO: [TadState] TAD state changed: DEBUG_SUSPENDED -> DEBUG_SUSPENDED (SUSPENDED, BREAKPOINT)
+02:36:50.444 INFO: [TadState] TAD state changed: DEBUG_SUSPENDED -> DEBUG_RESUMED (RESUMED, USER_REQUEST)
+02:37:55.317 INFO: [TadState] TAD state changed: DEBUG_RESUMED -> READY (SUSPENDED, SIGNAL)
+02:37:57.443 INFO: [TadModel] DSF session ID 5 has ended.
