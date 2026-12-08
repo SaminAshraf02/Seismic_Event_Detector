@@ -1,6 +1,7 @@
 @ buzzer.s - buzzer pin driver for FRDM-K64F (Milestone 7)
-@ Buzzer on PTD0 (Arduino D10), pin HIGH = buzzer pin high
+@ Buzzer on PTD0 (Arduino D10), the tone is made by toggling the pin from the PIT1 interrupt
 @ Functions: buzzer_setup, buzzer_off, buzzer_toggle
+@ Register addresses from the K64 reference manual [4]
 
 .syntax unified             @ unified syntax used
 .cpu cortex-m4              @ cpu is cortex-m4

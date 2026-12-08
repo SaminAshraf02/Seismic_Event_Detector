@@ -2092,7 +2092,7 @@ END GROUP
                 0x14001000                        __top_FLEX_RAM = 0x14001000
                 0x14001000                        __top_RAM3 = 0x14001000
 
-.text           0x00000000     0x6ea0
+.text           0x00000000     0x6e98
  FILL mask 0xff
                 0x00000000                        __vectors_start__ = ABSOLUTE (.)
  *(SORT_BY_ALIGNMENT(.isr_vector))
@@ -2102,13 +2102,13 @@ END GROUP
                 0x00000198                        . = ALIGN (0x4)
                 0x00000198                        __section_table_start = .
                 0x00000198                        __data_section_table = .
-                0x00000198        0x4 LONG 0x6ea0 LOADADDR (.data)
+                0x00000198        0x4 LONG 0x6e98 LOADADDR (.data)
                 0x0000019c        0x4 LONG 0x20000000 ADDR (.data)
                 0x000001a0        0x4 LONG 0x98 SIZEOF (.data)
-                0x000001a4        0x4 LONG 0x6ea0 LOADADDR (.data_RAM2)
+                0x000001a4        0x4 LONG 0x6e98 LOADADDR (.data_RAM2)
                 0x000001a8        0x4 LONG 0x1fff0000 ADDR (.data_RAM2)
                 0x000001ac        0x4 LONG 0x0 SIZEOF (.data_RAM2)
-                0x000001b0        0x4 LONG 0x6ea0 LOADADDR (.data_RAM3)
+                0x000001b0        0x4 LONG 0x6e98 LOADADDR (.data_RAM3)
                 0x000001b4        0x4 LONG 0x14000000 ADDR (.data_RAM3)
                 0x000001b8        0x4 LONG 0x0 SIZEOF (.data_RAM3)
                 0x000001bc                        __data_section_table_end = .
@@ -3005,144 +3005,144 @@ END GROUP
  .rodata.k_defaultLevels
                 0x00005dfc       0x14 ./source/main.o
  .rodata.print_s32.str1.4
-                0x00005e10      0xed1 ./source/main.o
+                0x00005e10      0xec9 ./source/main.o
                                   0x3 (size before relaxing)
  .rodata.print_mg.str1.4
-                0x00006ce1       0x10 ./source/main.o
+                0x00006cd9       0x10 ./source/main.o
  .rodata.PrintUs.str1.4
-                0x00006ce1        0xc ./source/main.o
+                0x00006cd9        0xc ./source/main.o
  .rodata.Report_Print.str1.4
-                0x00006ce1       0x9f ./source/main.o
+                0x00006cd9       0x9f ./source/main.o
  .rodata.Sim_Start.str1.4
-                0x00006ce1       0x24 ./source/main.o
+                0x00006cd9       0x24 ./source/main.o
  .rodata.Sim_End.str1.4
-                0x00006ce1       0x5c ./source/main.o
+                0x00006cd9       0x5c ./source/main.o
  .rodata.Cmd_Help.str1.4
-                0x00006ce1      0x1b8 ./source/main.o
+                0x00006cd9      0x1b8 ./source/main.o
  .rodata.Cmd_Get.str1.4
-                0x00006ce1       0x91 ./source/main.o
+                0x00006cd9       0x91 ./source/main.o
  .rodata.Cmd_Defaults.str1.4
-                0x00006ce1       0x20 ./source/main.o
+                0x00006cd9       0x20 ./source/main.o
  .rodata.Cmd_Set.str1.4
-                0x00006ce1      0x1f4 ./source/main.o
+                0x00006cd9      0x1f4 ./source/main.o
  .rodata.Cmd_Test.str1.4
-                0x00006ce1       0x36 ./source/main.o
+                0x00006cd9       0x36 ./source/main.o
  .rodata.Cmd_Execute.str1.4
-                0x00006ce1       0x9d ./source/main.o
+                0x00006cd9       0x9d ./source/main.o
  .rodata.Cmd_Poll.str1.4
-                0x00006ce1        0x8 ./source/main.o
+                0x00006cd9        0x8 ./source/main.o
  .rodata.Buzzer_StartupTest.str1.4
-                0x00006ce1       0x39 ./source/main.o
+                0x00006cd9       0x39 ./source/main.o
  .rodata.StaLta_SelfTest.str1.4
-                0x00006ce1       0xc7 ./source/main.o
- *fill*         0x00006ce1        0x3 ff
- .rodata        0x00006ce4       0x74 ./source/main.o
+                0x00006cd9       0xc7 ./source/main.o
+ *fill*         0x00006cd9        0x3 ff
+ .rodata        0x00006cdc       0x74 ./source/main.o
  .rodata.Severity_SelfTest.str1.4
-                0x00006d58       0x26 ./source/main.o
+                0x00006d50       0x26 ./source/main.o
  .rodata.main.str1.4
-                0x00006d58      0x25d ./source/main.o
+                0x00006d50      0x255 ./source/main.o
  .rodata.CLOCK_GetMcgExtClkFreq.str1.4
-                0x00006d58       0x49 ./drivers/fsl_clock.o
+                0x00006d50       0x49 ./drivers/fsl_clock.o
  .rodata.CLOCK_GetOsc0ErClkFreq.str1.4
-                0x00006d58       0x1e ./drivers/fsl_clock.o
+                0x00006d50       0x1e ./drivers/fsl_clock.o
  .rodata.CLOCK_GetEr32kClkFreq.str1.4
-                0x00006d58       0x1f ./drivers/fsl_clock.o
+                0x00006d50       0x1f ./drivers/fsl_clock.o
  .rodata.CLOCK_GetPll0Freq.str1.4
-                0x00006d58       0x1d ./drivers/fsl_clock.o
+                0x00006d50       0x1d ./drivers/fsl_clock.o
  .rodata.CLOCK_EnablePll0.str1.4
-                0x00006d58       0x1a ./drivers/fsl_clock.o
+                0x00006d50       0x1a ./drivers/fsl_clock.o
  .rodata.CLOCK_SetPbeMode.str1.4
-                0x00006d58       0x1a ./drivers/fsl_clock.o
+                0x00006d50       0x1a ./drivers/fsl_clock.o
  .rodata.CLOCK_BootToPeeMode.str1.4
-                0x00006d58       0x1a ./drivers/fsl_clock.o
+                0x00006d50       0x1a ./drivers/fsl_clock.o
  .rodata.fllFactorTable.1
-                0x00006d58       0x10 ./drivers/fsl_clock.o
+                0x00006d50       0x10 ./drivers/fsl_clock.o
  .rodata.s_i2cDividerTable
-                0x00006d68       0x80 ./drivers/fsl_i2c.o
+                0x00006d60       0x80 ./drivers/fsl_i2c.o
  .rodata.s_i2cClocks
-                0x00006de8        0xc ./drivers/fsl_i2c.o
+                0x00006de0        0xc ./drivers/fsl_i2c.o
  .rodata.s_i2cBases
-                0x00006df4        0xc ./drivers/fsl_i2c.o
+                0x00006dec        0xc ./drivers/fsl_i2c.o
  .rodata.I2C_GetInstance.str1.4
-                0x00006e00       0x32 ./drivers/fsl_i2c.o
+                0x00006df8       0x32 ./drivers/fsl_i2c.o
  .rodata.I2C_MasterInit.str1.4
-                0x00006e00       0x4a ./drivers/fsl_i2c.o
+                0x00006df8       0x4a ./drivers/fsl_i2c.o
  .rodata.I2C_MasterGetDefaultConfig.str1.4
-                0x00006e00       0x25 ./drivers/fsl_i2c.o
+                0x00006df8       0x25 ./drivers/fsl_i2c.o
  .rodata.I2C_MasterTransferBlocking.str1.4
-                0x00006e00       0x1e ./drivers/fsl_i2c.o
+                0x00006df8       0x1e ./drivers/fsl_i2c.o
  .rodata.s_uartBases
-                0x00006e00       0x18 ./drivers/fsl_uart.o
+                0x00006df8       0x18 ./drivers/fsl_uart.o
  .rodata.s_uartClock
-                0x00006e18       0x18 ./drivers/fsl_uart.o
+                0x00006e10       0x18 ./drivers/fsl_uart.o
  .rodata.UART_GetInstance.str1.4
-                0x00006e30       0x2b ./drivers/fsl_uart.o
+                0x00006e28       0x2b ./drivers/fsl_uart.o
  .rodata.UART_Init.str1.4
-                0x00006e30       0xfb ./drivers/fsl_uart.o
+                0x00006e28       0xfb ./drivers/fsl_uart.o
  .rodata.UART_GetDefaultConfig.str1.4
-                0x00006e30       0x20 ./drivers/fsl_uart.o
+                0x00006e28       0x20 ./drivers/fsl_uart.o
  .rodata.s_UartAdapterBase
-                0x00006e30       0x18 ./component/uart/fsl_adapter_uart.o
+                0x00006e28       0x18 ./component/uart/fsl_adapter_uart.o
  .rodata.HAL_UartInit.str1.4
-                0x00006e48       0xdd ./component/uart/fsl_adapter_uart.o
+                0x00006e40       0xdd ./component/uart/fsl_adapter_uart.o
  .rodata.HAL_UartSendBlocking.str1.4
-                0x00006e48       0x60 ./component/uart/fsl_adapter_uart.o
+                0x00006e40       0x60 ./component/uart/fsl_adapter_uart.o
  .rodata.mcgConfig_BOARD_BootClockRUN
-                0x00006e48        0xb ./board/clock_config.o
-                0x00006e48                mcgConfig_BOARD_BootClockRUN
- *fill*         0x00006e53        0x1 ff
+                0x00006e40        0xb ./board/clock_config.o
+                0x00006e40                mcgConfig_BOARD_BootClockRUN
+ *fill*         0x00006e4b        0x1 ff
  .rodata.simConfig_BOARD_BootClockRUN
-                0x00006e54        0x8 ./board/clock_config.o
-                0x00006e54                simConfig_BOARD_BootClockRUN
+                0x00006e4c        0x8 ./board/clock_config.o
+                0x00006e4c                simConfig_BOARD_BootClockRUN
  .rodata.oscConfig_BOARD_BootClockRUN
-                0x00006e5c        0x8 ./board/clock_config.o
-                0x00006e5c                oscConfig_BOARD_BootClockRUN
+                0x00006e54        0x8 ./board/clock_config.o
+                0x00006e54                oscConfig_BOARD_BootClockRUN
  .rodata.PORT_SetPinConfig.str1.4
-                0x00006e64       0x7d ./board/pin_mux.o
+                0x00006e5c       0x7d ./board/pin_mux.o
  .rodata.__num_Ciob_streams
-                0x00006e64        0x4 /Applications/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.macosx_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libcr_nohost_nf.a(__ciob.o)
-                0x00006e64                __num_Ciob_streams
+                0x00006e5c        0x4 /Applications/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.macosx_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libcr_nohost_nf.a(__ciob.o)
+                0x00006e5c                __num_Ciob_streams
  .rodata.__assertion_failed.str1.1
-                0x00006e68       0x31 /Applications/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.macosx_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libcr_nohost_nf.a(_cr_assert.o)
+                0x00006e60       0x31 /Applications/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.macosx_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libcr_nohost_nf.a(_cr_assert.o)
                                  0x15 (size before relaxing)
  .rodata._Csys_alloc.str1.1
-                0x00006e99       0x18 /Applications/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.macosx_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libcr_c.a(alloc.o)
+                0x00006e91       0x18 /Applications/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.macosx_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libcr_c.a(alloc.o)
  .rodata._initio.str1.1
-                0x00006e99        0x4 /Applications/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.macosx_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libcr_c.a(initio.o)
-                0x00006ee8                        . = ALIGN (0x8)
- *fill*         0x00006e99        0x7 ff
+                0x00006e91        0x4 /Applications/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.macosx_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libcr_c.a(initio.o)
+                0x00006ee0                        . = ALIGN (0x8)
+ *fill*         0x00006e91        0x7 ff
 
-.glue_7         0x00006ea0        0x0
- .glue_7        0x00006ea0        0x0 linker stubs
+.glue_7         0x00006e98        0x0
+ .glue_7        0x00006e98        0x0 linker stubs
 
-.glue_7t        0x00006ea0        0x0
- .glue_7t       0x00006ea0        0x0 linker stubs
+.glue_7t        0x00006e98        0x0
+ .glue_7t       0x00006e98        0x0 linker stubs
 
-.vfp11_veneer   0x00006ea0        0x0
- .vfp11_veneer  0x00006ea0        0x0 linker stubs
+.vfp11_veneer   0x00006e98        0x0
+ .vfp11_veneer  0x00006e98        0x0 linker stubs
 
-.v4_bx          0x00006ea0        0x0
- .v4_bx         0x00006ea0        0x0 linker stubs
+.v4_bx          0x00006e98        0x0
+ .v4_bx         0x00006e98        0x0 linker stubs
 
-.iplt           0x00006ea0        0x0
- .iplt          0x00006ea0        0x0 ./utilities/fsl_debug_console.o
+.iplt           0x00006e98        0x0
+ .iplt          0x00006e98        0x0 ./utilities/fsl_debug_console.o
 
-.rel.dyn        0x00006ea0        0x0
- .rel.iplt      0x00006ea0        0x0 ./utilities/fsl_debug_console.o
+.rel.dyn        0x00006e98        0x0
+ .rel.iplt      0x00006e98        0x0 ./utilities/fsl_debug_console.o
 
 .ARM.extab
  *(SORT_BY_ALIGNMENT(.ARM.extab*) SORT_BY_ALIGNMENT(.gnu.linkonce.armextab.*))
 
-.ARM.exidx      0x00006ea0        0x0
-                0x00006ea0                        __exidx_start = .
+.ARM.exidx      0x00006e98        0x0
+                0x00006e98                        __exidx_start = .
  *(SORT_BY_ALIGNMENT(.ARM.exidx*) SORT_BY_ALIGNMENT(.gnu.linkonce.armexidx.*))
-                0x00006ea0                        __exidx_end = .
-                0x00006ea0                        _etext = .
+                0x00006e98                        __exidx_end = .
+                0x00006e98                        _etext = .
 
 .m_usb_data
  *(SORT_BY_ALIGNMENT(m_usb_bdt))
 
-.data_RAM2      0x1fff0000        0x0 load address 0x00006ea0
+.data_RAM2      0x1fff0000        0x0 load address 0x00006e98
  FILL mask 0xff
                 [!provide]                        PROVIDE (__start_data_RAM2 = .)
                 [!provide]                        PROVIDE (__start_data_SRAM_LOWER = .)
@@ -3156,7 +3156,7 @@ END GROUP
                 [!provide]                        PROVIDE (__end_data_RAM2 = .)
                 [!provide]                        PROVIDE (__end_data_SRAM_LOWER = .)
 
-.data_RAM3      0x14000000        0x0 load address 0x00006ea0
+.data_RAM3      0x14000000        0x0 load address 0x00006e98
  FILL mask 0xff
                 [!provide]                        PROVIDE (__start_data_RAM3 = .)
                 [!provide]                        PROVIDE (__start_data_FLEX_RAM = .)
@@ -3177,7 +3177,7 @@ END GROUP
                 0x20000000                        . = ALIGN (0x8)
                 0x20000000                        _end_uninit_RESERVED = .
 
-.data           0x20000000       0x98 load address 0x00006ea0
+.data           0x20000000       0x98 load address 0x00006e98
  FILL mask 0xff
                 0x20000000                        _data = .
                 [!provide]                        PROVIDE (__start_data_RAM = .)
@@ -3208,7 +3208,7 @@ END GROUP
                 [!provide]                        PROVIDE (__end_data_RAM = .)
                 [!provide]                        PROVIDE (__end_data_SRAM_UPPER = .)
 
-.igot.plt       0x20000098        0x0 load address 0x00006f38
+.igot.plt       0x20000098        0x0 load address 0x00006f30
  .igot.plt      0x20000098        0x0 ./utilities/fsl_debug_console.o
 
 .bss_RAM2       0x1fff0000        0x0
@@ -3387,8 +3387,8 @@ END GROUP
                 0x2002f000                        . = ALIGN (0x8)
                 0x20030000                        _vStackTop = (. + _StackSize)
                 0x00000000                        _image_start = LOADADDR (.text)
-                0x00006f38                        _image_end = (LOADADDR (.data) + SIZEOF (.data))
-                0x00006f38                        _image_size = (_image_end - _image_start)
+                0x00006f30                        _image_end = (LOADADDR (.data) + SIZEOF (.data))
+                0x00006f30                        _image_size = (_image_end - _image_start)
 OUTPUT(Seismic_Event_Detector.axf elf32-littlearm)
 LOAD linker stubs
 
@@ -3669,7 +3669,7 @@ LOAD linker stubs
  .debug_ranges  0x00000fe0       0x10 /Applications/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.macosx_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libcr_nohost_nf.a(__sys_tmpnam.o)
  .debug_ranges  0x00000ff0       0x10 /Applications/MCUXpressoIDE_25.6.136/ide/plugins/com.nxp.mcuxpresso.tools.macosx_25.6.0.202501151204/tools/bin/../lib/gcc/arm-none-eabi/14.2.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libcr_nohost_nf.a(__sys_write.o)
 
-.debug_macro    0x00000000    0x14534
+.debug_macro    0x00000000    0x14535
  .debug_macro   0x00000000      0x1c8 ./utilities/fsl_debug_console.o
  .debug_macro   0x000001c8      0xb0e ./utilities/fsl_debug_console.o
  .debug_macro   0x00000cd6       0x10 ./utilities/fsl_debug_console.o
@@ -3712,28 +3712,28 @@ LOAD linker stubs
  .debug_macro   0x00012f1f       0x16 ./source/adxl345.o
  .debug_macro   0x00012f35      0x1ab ./source/adxl345.o
  .debug_macro   0x000130e0       0x22 ./source/adxl345.o
- .debug_macro   0x00013102      0x234 ./source/main.o
- .debug_macro   0x00013336       0xd8 ./source/main.o
- .debug_macro   0x0001340e      0x2ca ./source/main.o
- .debug_macro   0x000136d8       0x16 ./source/main.o
- .debug_macro   0x000136ee       0x11 ./source/semihost_hardfault.o
- .debug_macro   0x000136ff       0x5f ./source/stalta.o
- .debug_macro   0x0001375e       0x16 ./source/stalta.o
- .debug_macro   0x00013774      0x1d8 ./drivers/fsl_clock.o
- .debug_macro   0x0001394c      0x121 ./drivers/fsl_i2c.o
- .debug_macro   0x00013a6d       0x1c ./drivers/fsl_i2c.o
- .debug_macro   0x00013a89      0x127 ./drivers/fsl_uart.o
- .debug_macro   0x00013bb0       0x10 ./drivers/fsl_uart.o
- .debug_macro   0x00013bc0       0x98 ./device/system_MK64F12.o
- .debug_macro   0x00013c58      0x11e ./component/uart/fsl_adapter_uart.o
- .debug_macro   0x00013d76       0x16 ./component/uart/fsl_adapter_uart.o
- .debug_macro   0x00013d8c       0x46 ./component/uart/fsl_adapter_uart.o
- .debug_macro   0x00013dd2      0x185 ./component/serial_manager/fsl_component_serial_manager.o
- .debug_macro   0x00013f57       0x6a ./component/serial_manager/fsl_component_serial_manager.o
- .debug_macro   0x00013fc1      0x14f ./component/serial_manager/fsl_component_serial_port_uart.o
- .debug_macro   0x00014110      0x180 ./board/board.o
- .debug_macro   0x00014290      0x17d ./board/clock_config.o
- .debug_macro   0x0001440d      0x127 ./board/pin_mux.o
+ .debug_macro   0x00013102      0x235 ./source/main.o
+ .debug_macro   0x00013337       0xd8 ./source/main.o
+ .debug_macro   0x0001340f      0x2ca ./source/main.o
+ .debug_macro   0x000136d9       0x16 ./source/main.o
+ .debug_macro   0x000136ef       0x11 ./source/semihost_hardfault.o
+ .debug_macro   0x00013700       0x5f ./source/stalta.o
+ .debug_macro   0x0001375f       0x16 ./source/stalta.o
+ .debug_macro   0x00013775      0x1d8 ./drivers/fsl_clock.o
+ .debug_macro   0x0001394d      0x121 ./drivers/fsl_i2c.o
+ .debug_macro   0x00013a6e       0x1c ./drivers/fsl_i2c.o
+ .debug_macro   0x00013a8a      0x127 ./drivers/fsl_uart.o
+ .debug_macro   0x00013bb1       0x10 ./drivers/fsl_uart.o
+ .debug_macro   0x00013bc1       0x98 ./device/system_MK64F12.o
+ .debug_macro   0x00013c59      0x11e ./component/uart/fsl_adapter_uart.o
+ .debug_macro   0x00013d77       0x16 ./component/uart/fsl_adapter_uart.o
+ .debug_macro   0x00013d8d       0x46 ./component/uart/fsl_adapter_uart.o
+ .debug_macro   0x00013dd3      0x185 ./component/serial_manager/fsl_component_serial_manager.o
+ .debug_macro   0x00013f58       0x6a ./component/serial_manager/fsl_component_serial_manager.o
+ .debug_macro   0x00013fc2      0x14f ./component/serial_manager/fsl_component_serial_port_uart.o
+ .debug_macro   0x00014111      0x180 ./board/board.o
+ .debug_macro   0x00014291      0x17d ./board/clock_config.o
+ .debug_macro   0x0001440e      0x127 ./board/pin_mux.o
 
 .debug_line     0x00000000     0xc746
  .debug_line    0x00000000      0x928 ./utilities/fsl_debug_console.o

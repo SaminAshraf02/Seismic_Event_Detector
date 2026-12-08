@@ -1,4 +1,4 @@
-../source/stalta.c:5:6:stalta_init	16	static
-../source/stalta.c:22:10:calc_magnitude_c	24	static
-../source/stalta.c:30:9:ema_update_c	32	static
-../source/stalta.c:37:10:stalta_step_c	24	static
+../source/stalta.c:7:6:stalta_init	16	static
+../source/stalta.c:24:10:calc_magnitude_c	24	static
+../source/stalta.c:32:9:ema_update_c	32	static
+../source/stalta.c:39:10:stalta_step_c	24	static
