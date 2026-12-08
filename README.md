@@ -79,8 +79,8 @@ At startup the program plays an LED test, a buzzer test and an assembly-vs-C sel
 - [ ] 9. Integration and measurement (not completed, thresholds not calibrated with trial data)
 - [ ] 10. SD card logging (cut, out of time)
 - [x] 11. Code cleanup and GitHub
-- [ ] 12. Report
-- [ ] 13. Slides and demo rehearsal
+- [x] 12. Report
+- [x] 13. Slides and demo rehearsal
 
 ## Known limitations
 
