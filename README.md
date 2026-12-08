@@ -96,4 +96,4 @@ At startup the program plays an LED test, a buzzer test and an assembly-vs-C sel
 [5] "Linear-feedback shift register," Wikipedia.
 [6] United Nations, *The 17 Sustainable Development Goals*, https://sdgs.un.org/goals
 
-Assembly structure follows the SEH500 lab examples (Seneca Polytechnic).
+Assembly structure follows the SEH500 labs (Seneca Polytechnic).
