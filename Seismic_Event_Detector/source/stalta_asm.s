@@ -4,6 +4,7 @@
 @                          16 on_x10, 20 off_x10, 24 lta_floor_q8,
 @                          28 triggered, 32 peak, 36 warmup,
 @                          40 win_max, 44 prev_max, 48 win_cnt
+@ Register addresses from the K64 reference manual [4]
 
 .syntax unified             @ unified syntax used
 .cpu cortex-m4              @ cpu is cortex-m4

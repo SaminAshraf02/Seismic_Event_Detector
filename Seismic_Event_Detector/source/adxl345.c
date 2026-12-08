@@ -1,5 +1,5 @@
 /* adxl345.c - ADXL345 driver over I2C0 (PTE24 = SCL, PTE25 = SDA)
- * Register map: Analog Devices ADXL345 datasheet.
+ * Register map and init sequence: ADXL345 data sheet [1]. I2C access: NXP MCUXpresso SDK fsl_i2c driver [2].
  * I2C access: NXP MCUXpresso SDK fsl_i2c driver. */
 
 #include "adxl345.h"
@@ -18,7 +18,7 @@
 #define REG_DATAX0        0x32U
 
 #define DEVID_VALUE       0xE5U
-#define BW_RATE_200HZ     0x0BU      /* output data rate 100 Hz, normal power */
+#define BW_RATE_200HZ     0x0BU      /* output data rate 200 Hz, normal power (main.c reads the latest sample at 100Hz) */
 #define DATA_FMT_FULLRES_4G 0x09U    /* FULL_RES (bit 3) + range +/-4 g (bits 1:0 = 01) */
 #define POWER_MEASURE     0x08U      /* Measure bit */
 #define INT_DATA_READY    0x80U

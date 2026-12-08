@@ -662,21 +662,6 @@
 	<storageModule moduleId="cdtBuildSystem" version="4.0.0">
 		<project id="Seismic_Event_Detector.null.111979349" name="Seismic_Event_Detector" projectType="com.crt.advproject.projecttype.exe"/>
 	</storageModule>
-	<storageModule moduleId="scannerConfiguration">
-		<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
-		<scannerConfigBuildInfo instanceId="com.crt.advproject.config.exe.release.295441140;com.crt.advproject.config.exe.release.295441140.;com.crt.advproject.gcc.exe.release.447908537;com.crt.advproject.compiler.input.527256812">
-			<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
-		</scannerConfigBuildInfo>
-		<scannerConfigBuildInfo instanceId="com.crt.advproject.config.exe.release.295441140;com.crt.advproject.config.exe.release.295441140.;com.crt.advproject.gas.exe.release.1266276799;com.crt.advproject.assembler.input.94308921">
-			<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
-		</scannerConfigBuildInfo>
-		<scannerConfigBuildInfo instanceId="com.crt.advproject.config.exe.debug.547659536;com.crt.advproject.config.exe.debug.547659536.;com.crt.advproject.gcc.exe.debug.861125687;com.crt.advproject.compiler.input.226069873">
-			<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
-		</scannerConfigBuildInfo>
-		<scannerConfigBuildInfo instanceId="com.crt.advproject.config.exe.debug.547659536;com.crt.advproject.config.exe.debug.547659536.;com.crt.advproject.gas.exe.debug.1554928270;com.crt.advproject.assembler.input.1905540550">
-			<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
-		</scannerConfigBuildInfo>
-	</storageModule>
 	<storageModule moduleId="org.eclipse.cdt.core.LanguageSettingsProviders"/>
 	<storageModule moduleId="com.nxp.mcuxpresso.core.datamodels">
 		<sdkName>SDK_2.x_FRDM-K64F</sdkName>
@@ -714,4 +699,5 @@
 	</storageModule>
 	<storageModule moduleId="refreshScope"/>
 	<storageModule moduleId="org.eclipse.cdt.make.core.buildtargets"/>
+	<storageModule moduleId="scannerConfiguration"/>
 </cproject>

@@ -6,7 +6,7 @@
  * Generated linker script file for MK64FN1M0xxx12
  * Created from linkscript.ldt by FMCreateLinkLibraries
  * Using Freemarker v2.3.30
- * MCUXpresso IDE v25.6 [Build 136] [2025-06-27] on Dec. 3, 2026, 5:35:56 p.m.
+ * MCUXpresso IDE v25.6 [Build 136] [2025-06-27] on Dec. 8, 2026, 1:57:00 a.m.
  */
 
 INCLUDE "Seismic_Event_Detector_Debug_library.ld"

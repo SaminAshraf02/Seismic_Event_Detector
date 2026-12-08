@@ -1,45 +1,99 @@
-# Seismic_Event_Detector
-Repository for SEH500 Project
+# Low-Cost Seismic Event Detector (FRDM-K64F)
 
-## Project Milestones
+SEH500 course project, Group 6, Seneca Polytechnic. A vibration event detector on the NXP FRDM-K64F that detects sudden ground motion with an ADXL345 accelerometer, shows a 5-level severity on a 10-LED bar graph, sounds an escalating buzzer alarm, and is controlled over UART. Supports UN SDG 11 (Sustainable Cities and Communities) and SDG 13 (Climate Action) [6].
 
-### Milestone 1: Project creation and onboard RGB LED ✅ Completed
-Create the MCUXpresso project for the FRDM-K64F, set up the three RGB LED pins, and write a small driver for the status colors (idle, calibrating, event, error). Done when all status colors show correctly in sequence.
+## How it works
 
-### Milestone 2: UART, transmit side ✅ Completed
-Print formatted debug text to a serial terminal. Done when numbers print reliably. Everything after this uses it for debugging.
+1. PIT0 interrupt fires at 100 Hz and flags the main loop to read one ADXL345 sample over I2C.
+2. The resting offset (measured at startup) is removed and the motion magnitude |x|+|y|+|z| is computed in assembly.
+3. An STA/LTA detector [3] (assembly) compares a short-term average to a long-term average. A ratio above the on-threshold starts an event; below the off-threshold ends it.
+4. The peak magnitude of the event is mapped to severity level 1 to 5 (assembly).
+5. The meter shows 2 LEDs per level, the RGB LED shows status, and the buzzer pattern escalates with level (PIT1 interrupt at 4 kHz).
+6. A UART command parser changes detector settings and prints event reports.
 
-### Milestone 3: Accelerometer (ADXL345 over I2C) ✅ Completed
-Wire the sensor, set up I2C, confirm the device ID, configure data rate and range, read raw X/Y/Z, and add a startup calibration for the resting offset. Done when stable readings print over UART and a tap clearly shows up.
+## Hardware
 
-### Milestone 4: Timer interrupt for fixed-rate sampling ✅ Completed
-Use a periodic timer interrupt (PIT) to trigger sampling. Done when you have measured the real sample interval and it stays consistent.
+| Part | Connection |
+| --- | --- |
+| ADXL345 (I2C, address 0x53, SDO to GND) | SCL = PTE24, SDA = PTE25, 3.3 V |
+| Onboard RGB LED | Red PTB22, Green PTE26, Blue PTB21 (active low) |
+| Severity LEDs 1 to 10 | PTC16, PTC17, PTB9, PTB23, PTC2, PTC3, PTC4, PTB2, PTB3, PTB10 |
+| Buzzer | PTD0 (D10) through a 220 ohm resistor |
+| UART0 | Debug console over the OpenSDA USB port |
 
-### Milestone 5: Event detection (STA/LTA) with the assembly block ✅ Completed
-Compute the motion magnitude, the short-term and long-term averages, and the trigger ratio, with the filter and trigger math written in GNU assembly as one functional block (comfortably over 100 lines). Keep a plain C version to compare against. Done when the detector fires on taps, stays quiet on a still table, and the assembly output matches the C version.
+RGB status colors: green = idle, blue = calibrating, red = event, magenta = error.
 
-### Milestone 6: External LEDs (severity meter) ✅ Completed
-Wire all 10 LEDs on the breadboard, but map the peak amplitude to 5 integer levels first (2 LEDs per level). Done when the five levels light correctly and you have a threshold table you can justify with test data.
+## Software layout
 
-Optional upgrade, only if time allows: half levels (1.5, 2.5, etc.), where a half level lights one LED of the pair.
+| File | Language | Purpose |
+| --- | --- | --- |
+| main.c | C | Setup, 100 Hz loop, event handling, UART command parser, startup tests |
+| adxl345.c / .h | C | ADXL345 I2C driver, startup calibration |
+| stalta.c / .h | C | STA/LTA C reference version (used to verify the assembly) |
+| stalta_asm.s | GNU assembly | Magnitude, moving averages, trigger logic |
+| meter.s | GNU assembly | LED bar graph driver and severity level lookup |
+| leds.s | GNU assembly | Onboard RGB LED status driver |
+| buzzer.s | GNU assembly | Buzzer pin driver |
+| semihost_hardfault.c | C | NXP SDK file, unmodified |
 
-### Milestone 7: Buzzer (audio alarm) ✅ Completed
-Generate the tone with a timer interrupt and make the pattern escalate with severity. Done when each of the five levels sounds distinct and the alarm does not disturb the sampling timing.
+Interrupts: PIT0 (100 Hz sampling) and PIT1 (4 kHz buzzer tone).
+Peripherals: external I2C accelerometer, external LEDs, onboard RGB LED, buzzer (audio), UART transmit and receive.
 
-### Milestone 8: UART, receive side (commands) ✅ Completed
-Add a command parser to set thresholds and window lengths and to send event reports. Done when you can change a threshold from the terminal and see the detector's behavior change.
+## Build and run
 
-### Milestone 9: Integration and measurement (table shaking)
-Test by shaking the table, with each shake level defined by a fixed procedure (set number of shakes, marked table-edge distance, set time) and repeated several times. Log raw sensor values over UART during every trial as ground truth. Measure detection latency with a sharp knock or tap, since a shake has no clear start. Record false triggers during quiet periods. Done when you have a results table plus photos or screenshots. Note the change from the drop-weight method in the proposal in the report and slides.
+1. Install MCUXpresso IDE and the FRDM-K64F SDK.
+2. Clone this repository and import it with File > Import > Existing Projects into Workspace.
+3. Build, then debug/flash to the board.
+4. Open a serial terminal on the board's debug port (115200 baud, 8N1).
+5. Keep the board still while it calibrates (blue LED). It then goes green and starts detecting.
 
-### Milestone 10: SD card logging (stretch, cut first if time is short)
-Mount the card, write event logs (time, peak, severity), and add a command to retrieve them. Done when events survive a power cycle.
+At startup the program plays an LED test, a buzzer test and an assembly-vs-C self-test. Each can be turned off with `RUN_BUZZER_TEST` and `RUN_SELFTEST` at the top of main.c.
 
-### Milestone 11: Code cleanup and GitHub
-Comment the code properly, write a README, check that anything taken from examples or online is cited, and make sure the repo link works.
+## UART commands
 
-### Milestone 12: Report (1500 words max)
-Write it section by section following the assignment checklist, with a block diagram of the code modules and IEEE citations. Start drafting sections while Milestones 6 to 9 are still in progress.
+| Command | Effect |
+| --- | --- |
+| `help` | List commands |
+| `get` | Show current settings |
+| `report` | Summary of the last event |
+| `defaults` | Restore default settings |
+| `set sta <1-8>` | STA window = 2^n samples |
+| `set lta <4-12>` | LTA window = 2^n samples (above sta) |
+| `set on <11-100>` | Trigger-on ratio x10 (30 = 3.0) |
+| `set off <10-99>` | Trigger-off ratio x10 |
+| `set floor <1-100>` | Minimum LTA in counts |
+| `set level <1-5> <counts>` | Severity threshold |
+| `test <1-5>` | Simulated event at that level |
+| `csv on` / `csv off` | Per-sample values for tuning |
 
-### Milestone 13: Slides and demo rehearsal
-Build the 5-minute presentation, including the proposal-review feedback you planned to add, rehearse with a timer, and prepare a backup recording of the demo.
+## Milestones
+
+- [x] 1. Project creation and onboard RGB LED
+- [x] 2. UART transmit
+- [x] 3. Accelerometer (ADXL345 over I2C)
+- [x] 4. Timer interrupt for fixed-rate sampling
+- [x] 5. Event detection (STA/LTA) with the assembly block
+- [x] 6. External LEDs (severity meter)
+- [x] 7. Buzzer (audio alarm)
+- [x] 8. UART receive (commands)
+- [ ] 9. Integration and measurement (not completed, thresholds not calibrated with trial data)
+- [ ] 10. SD card logging (cut, out of time)
+- [x] 11. Code cleanup and GitHub
+- [ ] 12. Report
+- [ ] 13. Slides and demo rehearsal
+
+## Known limitations
+
+- Severity thresholds (20, 60, 150, 300, 600 counts; 3.9 mg per count) are starting values and have not been calibrated against shake trials.
+- No event logging to SD card.
+
+## References
+
+[1] Analog Devices, *ADXL345 Digital Accelerometer Data Sheet*.
+[2] NXP Semiconductors, *MCUXpresso SDK*.
+[3] R. V. Allen, "Automatic earthquake recognition and timing from single traces," *Bull. Seismol. Soc. Am.*, vol. 68, no. 5, pp. 1521-1532, 1978.
+[4] NXP Semiconductors, *K64 Sub-Family Reference Manual* and *FRDM-K64F User's Guide*.
+[5] "Linear-feedback shift register," Wikipedia.
+[6] United Nations, *The 17 Sustainable Development Goals*, https://sdgs.un.org/goals
+
+Assembly structure follows the SEH500 lab examples (Seneca Polytechnic).

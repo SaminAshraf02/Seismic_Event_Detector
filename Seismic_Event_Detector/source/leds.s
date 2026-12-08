@@ -1,5 +1,6 @@
 @ leds.s - onboard RGB LED driver for FRDM-K64F (Milestone 1)
 @ Red = PTB22, Green = PTE26, Blue = PTB21 (all active low)
+@ Register addresses from the K64 reference manual [4]
 
 .syntax unified             @ unified syntax used
 .cpu cortex-m4              @ cpu is cortex-m4

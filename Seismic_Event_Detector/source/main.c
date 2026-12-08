@@ -1,11 +1,15 @@
 /*
- * SEH500 seismic event detector - Milestone 8
+ * SEH500 seismic event detector
  * PIT0 100 Hz sampling, ADXL345 over I2C0 (adxl345.c), STA/LTA detector
  * (assembly in stalta_asm.s, C reference in stalta.c), RGB status LED (leds.s),
  * 10-LED severity meter (meter.s), buzzer alarm (buzzer.s + PIT1 tone interrupt),
  * UART command parser (receive side, polled from the main loop).
  *
  * Units: the detector works in raw ADXL345 counts (3.9 mg per count).
+ *
+ * Based on the NXP MCUXpresso SDK project template for the FRDM-K64F.
+ * LFSR test noise: see [5]. STA/LTA method: see [3].
+ *
  */
 #include <stdio.h>
 #include <stdint.h>
@@ -707,7 +711,7 @@ int main(void)
     led_calibrating();
     meter_setup();
     buzzer_setup();
-    PRINTF("\r\nSEH500 seismic detector, Milestone 8\r\n");
+    PRINTF("\r\nSEH500 Seismic Event Detector\r\n");
 
     Meter_StartupTest();
     PRINTF("Severity thresholds (counts): %u %u %u %u %u\r\n",

@@ -6,6 +6,7 @@
 @ Functions: meter_setup, meter_show, severity_level
 @ Data: sev_thresholds (5 words, ascending, peak in counts)
 @       meter_table (11 entries, one per LED count: port C mask, port B mask)
+@ Register addresses from the K64 reference manual [4]
 
 .syntax unified             @ unified syntax used
 .cpu cortex-m4              @ cpu is cortex-m4

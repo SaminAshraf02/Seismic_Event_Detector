@@ -2,6 +2,8 @@
 
 #define WIN_LEN  32U            /* look-back window for the peak, in samples */
 
+// STA/LTA trigger after Allen [3]. Averages are exponential (shift-based) instead of boxcar to avoid storing sample history.
+
 void stalta_init(stalta_t *s, uint32_t first_mag)
 {
     s->sta_q16 = (int32_t)(first_mag << 16);   /* seed both averages with the first sample */
@@ -10,7 +12,7 @@ void stalta_init(stalta_t *s, uint32_t first_mag)
     s->lta_shift    = 10;     /* ~10 s at 100 Hz   */
     s->on_x10       = 30;     /* trigger on at ratio 3.0  */
     s->off_x10      = 15;     /* trigger off at ratio 1.5 */
-    s->lta_floor_q8 = 2 * 256;/* tune from your real quiet-table data */
+    s->lta_floor_q8 = 2 * 256;/* floor of 2 counts, keeps the ratio stable on a very quiet table */
     s->triggered    = 0;
     s->peak         = 0;
     s->warmup       = 300;    /* 3 s at 100 Hz */
